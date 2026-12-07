@@ -32,7 +32,7 @@ func SaveLastSuggestions(suggestions []Suggestion) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(p, data, 0o644)
+	return os.WriteFile(p, data, 0o600)
 }
 
 // LoadLastSuggestions reads back the cache SaveLastSuggestions wrote.
