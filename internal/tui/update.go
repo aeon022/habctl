@@ -34,6 +34,9 @@ func (m model) Init() tea.Cmd {
 
 // Update scrolls tall non-list views (PgUp/PgDn/wheel) and resets that scroll whenever the view changes.
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	if c, ok := theme.Watch(msg); ok {
+		return m, c
+	}
 	if kp, ok := msg.(tea.KeyPressMsg); ok && m.themePicker.IsOpen() { // the "T" popup owns the keyboard while it is open
 		if text := m.themePicker.Key(kp.String()); text != "" {
 			m.message, m.isErr = text, false
